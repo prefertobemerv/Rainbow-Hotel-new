@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Rainbow Hotel</title>
+  <style>
+/* (CSS styles from original admin.php - safe and clean) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; }
+        .header { background: linear-gradient(90deg, #2c3e50, #4a6491); color: white; padding: 1rem 0; box-shadow: 0 2px 15px rgba(0,0,0,0.1); }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .user-info { display: flex; align-items: center; gap: 20px; }
+        .user-info span { background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 20px; font-weight: 500; }
+        .nav-buttons { display: flex; gap: 10px; }
+        .nav-btn { padding: 10px 20px; background: rgba(255,255,255,0.2); color: white; text-decoration: none; border-radius: 20px; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+        .nav-btn:hover { background: white; color: #2c3e50; transform: translateY(-2px); }
+        .dashboard { padding: 30px 0; }
+        .dashboard-title { color: #2c3e50; margin-bottom: 30px; font-size: 2rem; display: flex; align-items: center; gap: 15px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .stat-card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; transition: 0.3s; border: 2px solid transparent; }
+        .stat-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .stat-card.total { border-color: #4ecdc4; }
+        .stat-card.pending { border-color: #ffd166; }
+        .stat-card.confirmed { border-color: #06d6a0; }
+        .stat-card.cancelled { border-color: #ef476f; }
+        .stat-number { font-size: 3.5rem; font-weight: bold; margin-bottom: 15px; line-height: 1; }
+        .stat-card.total .stat-number { color: #4ecdc4; }
+        .stat-card.pending .stat-number { color: #ffd166; }
+        .stat-card.confirmed .stat-number { color: #06d6a0; }
+        .stat-card.cancelled .stat-number { color: #ef476f; }
+        .stat-label { color: #666; font-size: 1.1rem; font-weight: 500; }
+        .section-title { color: #2c3e50; margin: 40px 0 20px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+        .bookings-table-container { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 40px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 1000px; }
+        thead { background: linear-gradient(90deg, #2c3e50, #4a6491); }
+        th { color: white; padding: 20px; text-align: left; font-weight: 600; font-size: 1.1rem; }
+        tbody tr { border-bottom: 1px solid #eee; transition: 0.3s; }
+        tbody tr:hover { background: #f8f9fa; }
+        td { padding: 20px; color: #555; }
+        .status { padding: 8px 20px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; display: inline-block; }
+        .status-pending { background: #fff3e0; color: #f57c00; }
+        .status-confirmed { background: #e8f5e9; color: #2e7d32; }
+        .status-cancelled { background: #ffebee; color: #c62828; }
+        .action-buttons { display: flex; gap: 10px; }
+        .action-btn { padding: 8px 20px; border: none; border-radius: 15px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+        .btn-confirm { background: linear-gradient(90deg, #06d6a0, #06d6a0); color: white; }
+        .btn-confirm:hover { background: linear-gradient(90deg, #05c590, #05c590); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(6, 214, 160, 0.4); }
+        .btn-cancel { background: linear-gradient(90deg, #ef476f, #ef476f); color: white; }
+        .btn-cancel:hover { background: linear-gradient(90deg, #e63e66, #e63e66); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(239, 71, 111, 0.4); }
+        .empty-state { text-align: center; padding: 60px 20px; color: #666; }
+        .empty-state-icon { font-size: 4rem; margin-bottom: 20px; opacity: 0.5; }
+        .logout-btn { background: linear-gradient(90deg, #ef476f, #ff9a9e); }
+        .notification { position: fixed; top: 20px; right: 20px; padding: 15px 25px; border-radius: 15px; background: #06d6a0; color: white; font-weight: 500; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: none; z-index: 1000; }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 15px; text-align: center; }
+            .user-info { flex-direction: column; gap: 10px; }
+            .stats { grid-template-columns: 1fr; }
+            .bookings-table-container { margin: 0 -20px; border-radius: 0; }
+        }
+  </style>
+</head>
+<body onload="loadAdmin()">
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">🏨 Rainbow Hotel</a>
+        <nav class="nav-buttons">
+          <a href="rooms.html" class="nav-btn">Rooms</a>
+          <a href="verify.html" class="nav-btn">Verify Booking</a>
+          <button class="nav-btn" style="border:none; cursor:pointer;" onclick="downloadBookingsCSV()">⬇️ Download CSV</button>
+          <button class="nav-btn" style="border:none; cursor:pointer;" onclick="adminLogout()">🚪 Logout</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="dashboard-header">
+      <h1>📊 Admin Dashboard</h1>
+      <p>Manage bookings (HTML demo). Total: <strong id="adminCount">0</strong></p>
+    </div>
+
+    <div class="table-container">
+      <table class="bookings-table">
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Guest Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Room</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="adminBookingsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="rnbw.js"></script>
+</body>
+</html>
