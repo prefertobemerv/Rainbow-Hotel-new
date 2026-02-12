@@ -350,6 +350,7 @@
     <div class="container">
       <h1>Discover Rainbow Luxury</h1>
       <p>Immerse yourself in a world of color and comfort at Rainbow Hotel. Experience vibrant accommodations, exceptional service, and unforgettable memories.</p>
+
       <div class="cta-buttons">
         <a href="#booking" class="cta-btn">📅 Book Your Colorful Stay</a>
         <a href="verify.html" class="cta-btn secondary">🔍 Check Your Booking</a>
@@ -431,10 +432,10 @@
     </div>
   </footer>
 
-  <script src="rnbw.js"></script>
+  <script src="rnbw.js?v=1770883468"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
-    applyPreferredRoomHint();
+    loadRoomsFromJson().finally(() => { applyPreferredRoomHint(); });
   </script>
 </body>
 </html>
